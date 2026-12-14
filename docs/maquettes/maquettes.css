@@ -1,0 +1,536 @@
+/* ==========================================================================
+   Grace Clean — feuille de maquettes (LOT L4)
+   Partagée par accueil-a.html, accueil-b.html, fiche-produit.html.
+   HTML/CSS écrits à la main. Aucun framework, aucune bibliothèque, aucun JS.
+   Mobile d'abord : media queries en min-width uniquement. Aucune animation.
+   ========================================================================== */
+
+/* --- Polices auto-hébergées, 2 graisses, WOFF2, swap. Aucun domaine tiers. - */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/Inter-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/Inter-SemiBold.woff2") format("woff2");
+}
+
+/* --- Variables de marque ------------------------------------------------- */
+:root {
+  /* Couleurs de marque : bleu marine, rouge, blanc dominant */
+  --navy: #0b2e59;        /* bleu marine — texte courant, contraste 12,9:1 sur blanc */
+  --navy-soft: #13407a;   /* bleu marine clair pour fonds légers */
+  --red: #c4122e;         /* rouge de marque — boutons, contraste blanc 6:1 */
+  --red-dark: #a00f26;    /* survol bouton rouge */
+  --ink: #152338;         /* texte courant foncé, contraste élevé sur blanc */
+  --muted: #475569;       /* texte secondaire, contraste 7,4:1 sur blanc */
+  --line: #d7dde6;        /* filets neutres */
+  --bg: #ffffff;          /* blanc dominant */
+  --bg-soft: #f4f7fb;     /* fond clair des sections */
+  --bg-card: #ffffff;
+  --wa: #0b6b38;          /* vert WhatsApp foncé, contraste blanc 6,3:1 */
+  --wa-dark: #085529;
+
+  /* Couleurs de gamme (§2.2) — filet, badge ou fond de pictogramme UNIQUEMENT */
+  --range-desinfectants: #1b4f9c; /* bleu */
+  --range-orange: #e8761a;        /* orange */
+  --range-fraise: #c8325c;        /* rouge-rose */
+
+  /* Placeholders (images L3 indisponibles) */
+  --ph-bg: #e5eaf1;
+  --ph-line: #b9c4d4;
+  --ph-text: #475569;
+
+  --radius: 10px;
+  --maxw: 1200px;
+  --gap: 20px;
+}
+
+/* --- Base ---------------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;          /* texte courant >= 16 px */
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;       /* garde-fou anti-défilement horizontal */
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.2;
+  margin: 0 0 .5em;
+}
+h1 { font-size: 1.85rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1em; }
+
+a { color: var(--navy-soft); }
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.section { padding: 40px 0; }
+.section--soft { background: var(--bg-soft); }
+.section__title { text-align: center; margin-bottom: 24px; }
+.section__title p { color: var(--muted); max-width: 60ch; margin: 0 auto; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* --- Bandeau « maquette / provisoire » (indicateur discret) -------------- */
+.mockbar {
+  background: var(--navy);
+  color: #fff;
+  font-size: .8rem;
+  text-align: center;
+  padding: 6px 12px;
+  letter-spacing: .02em;
+}
+/* repère discret des textes provisoires (soulignement pointillé) */
+.prov { border-bottom: 1px dotted var(--muted); cursor: help; }
+
+/* --- Logo GC ------------------------------------------------------------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  min-height: 44px;
+}
+.logo__mark {
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: .02em;
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  padding: 2px 8px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.logo__g { color: var(--navy); }
+.logo__c { color: var(--red); }
+.logo__sig {
+  display: block;
+  font-size: .72rem;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+.logo__name { display: flex; flex-direction: column; line-height: 1.1; }
+
+/* --- Boutons (zones cliquables >= 44 px) --------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.btn-primary { background: var(--red); color: #fff; }
+.btn-primary:hover { background: var(--red-dark); }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { background: var(--wa-dark); }
+.btn-outline {
+  background: #fff;
+  color: var(--navy);
+  border-color: var(--navy);
+}
+.btn-outline:hover { background: var(--bg-soft); }
+.btn__ico { width: 20px; height: 20px; flex: 0 0 auto; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* --- En-tête / navigation ------------------------------------------------ */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+}
+.nav-toggle { display: none; }
+.nav-burger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--navy);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 12px;
+}
+.nav {
+  display: none;
+  width: 100%;
+  flex-basis: 100%;
+}
+.nav-toggle:checked ~ .nav { display: block; }
+.nav ul {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+.nav a:hover { color: var(--red); }
+
+/* --- Placeholders image (ratios figés, pas de décalage) ------------------ */
+.ph {
+  position: relative;
+  width: 100%;
+  background: var(--ph-bg);
+  border: 1px dashed var(--ph-line);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ph-text);
+  font-size: .8rem;
+  text-align: center;
+  padding: 8px;
+}
+.ph span { display: block; }
+.ph--hero    { aspect-ratio: 4 / 3; }
+.ph--gamme   { aspect-ratio: 16 / 9; }
+.ph--vignette{ aspect-ratio: 1 / 1; }
+.ph--main    { aspect-ratio: 1 / 1; }
+.ph--thumb   { aspect-ratio: 1 / 1; }
+.ph--map     { aspect-ratio: 3 / 2; }
+
+/* --- Bandeau d'accueil (hero) ------------------------------------------- */
+.hero { background: var(--bg); }
+.hero__text h1 { margin-bottom: .4em; }
+.hero__lead { color: var(--muted); font-size: 1.05rem; max-width: 52ch; }
+
+/* Variante A : hero plein, visuel séparé */
+.hero-a { padding: 36px 0; }
+.hero-a .hero__visual { margin-top: 24px; }
+
+/* Variante B : hero compact centré */
+.hero-b {
+  padding: 40px 0 28px;
+  text-align: center;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+}
+.hero-b .hero__lead { margin-left: auto; margin-right: auto; }
+.hero-b .btn-group { justify-content: center; }
+
+/* Bande de réassurance haute (variante B) */
+.reassure-band {
+  background: var(--navy);
+  color: #fff;
+}
+.reassure-band ul {
+  list-style: none; margin: 0; padding: 18px 0;
+  display: grid; gap: 10px;
+}
+.reassure-band li { display: flex; gap: 10px; align-items: flex-start; }
+.reassure-band strong { color: #fff; }
+.reassure-band .ico { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 2px; }
+
+/* --- Grilles ------------------------------------------------------------- */
+.grid { display: grid; gap: var(--gap); }
+.grid-2 { grid-template-columns: 1fr; }
+.grid-3 { grid-template-columns: 1fr; }
+.grid-4 { grid-template-columns: 1fr 1fr; }
+
+/* Vignette produit */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card__body { padding: 14px 16px 18px; }
+.card__range {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 600;
+  color: #fff;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+/* badge gamme : fond de couleur de gamme, usage autorisé (badge) */
+.range-desinfectants { background: var(--range-desinfectants); }
+.range-fraise        { background: var(--range-fraise); }
+/* orange : texte foncé car blanc insuffisant en contraste sur orange */
+.range-orange { background: var(--range-orange); color: #1b1b1b; }
+
+.card h3 { margin-bottom: 6px; }
+.card p { color: var(--muted); font-size: .95rem; margin-bottom: 12px; }
+.card .btn { align-self: flex-start; }
+
+/* Arguments « pourquoi » */
+.feature {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+.feature__ico {
+  width: 48px; height: 48px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--navy);
+}
+.feature__ico svg { width: 26px; height: 26px; }
+.feature h3 { font-size: 1.05rem; }
+.feature p { color: var(--muted); font-size: .95rem; margin: 0; }
+
+/* Bloc revendeur */
+.reseller {
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  text-align: center;
+}
+.reseller h2 { color: #fff; }
+.reseller p { color: #dce6f4; max-width: 60ch; margin: 0 auto 18px; }
+
+/* Bloc réassurance (détail) */
+.reassure-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+.reassure-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.reassure-item .ico {
+  width: 40px; height: 40px; flex: 0 0 auto;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--navy);
+}
+.reassure-item h3 { font-size: 1rem; margin-bottom: 4px; }
+.reassure-item p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+/* --- Pied de page -------------------------------------------------------- */
+.site-footer {
+  background: var(--bg-soft);
+  border-top: 3px solid var(--navy);
+  margin-top: 8px;
+}
+.site-footer__grid {
+  display: grid; gap: 26px; grid-template-columns: 1fr;
+  padding: 36px 0 24px;
+}
+.site-footer h3 { font-size: 1rem; margin-bottom: 10px; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: 4px; }
+.site-footer a {
+  color: var(--navy);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+.site-footer a:hover { color: var(--red); text-decoration: underline; }
+.site-footer p { color: var(--muted); font-size: .92rem; }
+.footer-legal {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  display: flex; flex-wrap: wrap; gap: 8px 18px;
+  align-items: center; justify-content: space-between;
+}
+.footer-legal p { margin: 0; font-size: .85rem; }
+
+/* =========================================================================
+   FICHE PRODUIT
+   ========================================================================= */
+.breadcrumb { font-size: .85rem; color: var(--muted); padding: 14px 0 0; }
+.breadcrumb a { color: var(--navy-soft); }
+
+.product { padding: 20px 0 40px; }
+.product__top { display: grid; gap: 22px; grid-template-columns: 1fr; }
+
+/* filet de gamme (usage autorisé de la couleur de gamme) */
+.range-rule {
+  height: 5px; width: 72px; border-radius: 3px;
+  background: var(--range-desinfectants);
+  margin: 2px 0 12px;
+}
+.product__gallery .thumbs {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px;
+}
+.product__badge {
+  display: inline-block; font-size: .78rem; font-weight: 600; color: #fff;
+  background: var(--range-desinfectants); /* badge gamme */
+  padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
+}
+
+.block { padding: 22px 0; border-top: 1px solid var(--line); }
+.block:first-of-type { border-top: 0; }
+.block h2 { font-size: 1.2rem; }
+
+/* contenances + cartons */
+.variants { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.variant {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--range-desinfectants); /* filet de gamme */
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.variant__head {
+  display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline;
+  margin-bottom: 6px;
+}
+.variant__vol { font-weight: 600; font-size: 1.1rem; color: var(--navy); }
+.variant__sku {
+  font-size: .78rem; font-weight: 600; color: var(--navy);
+  background: var(--bg-soft); border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 6px; letter-spacing: .02em;
+}
+.variant dl {
+  margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px;
+  font-size: .92rem;
+}
+.variant dt { color: var(--muted); }
+.variant dd { margin: 0; color: var(--ink); }
+
+/* usages en pictogrammes */
+.uses { display: flex; flex-wrap: wrap; gap: 16px; padding: 4px 0; }
+.use { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; }
+.use__ico {
+  width: 56px; height: 56px; border-radius: 12px;
+  background: var(--range-desinfectants); /* fond de pictogramme : usage autorisé */
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+}
+.use__ico svg { width: 30px; height: 30px; }
+.use span { font-size: .85rem; color: var(--ink); text-align: center; }
+
+/* listes dosage / précautions */
+.dose-list, .prec-list { margin: 0; padding-left: 0; list-style: none; }
+.dose-list li, .prec-list li {
+  display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px;
+  font-size: .95rem;
+}
+.dose-list .tag {
+  flex: 0 0 auto; font-size: .72rem; font-weight: 600;
+  color: var(--navy); background: var(--bg-soft);
+  border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px;
+}
+.prec-list li::before {
+  content: ""; flex: 0 0 auto; width: 8px; height: 8px; margin-top: 8px;
+  border-radius: 50%; background: var(--range-desinfectants); /* puce = filet de gamme */
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* produits associés */
+.related-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+.related-card {
+  display: flex; gap: 12px; align-items: center;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px; text-decoration: none; color: var(--ink);
+}
+.related-card:hover { border-color: var(--navy); }
+.related-card .ph { width: 72px; flex: 0 0 72px; }
+.related-card__filet { width: 4px; align-self: stretch; border-radius: 3px; }
+.filet-orange { background: var(--range-orange); }
+.filet-fraise { background: var(--range-fraise); }
+.related-card h3 { font-size: 1rem; margin: 0 0 2px; }
+.related-card .r-range { font-size: .78rem; color: var(--muted); }
+
+/* =========================================================================
+   MEDIA QUERIES — min-width uniquement (mobile d'abord)
+   ========================================================================= */
+@media (min-width: 700px) {
+  h1 { font-size: 2.3rem; }
+  h2 { font-size: 1.8rem; }
+
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  .reassure-band ul { grid-template-columns: 1fr 1fr 1fr; padding: 22px 0; }
+  .reassure-grid { grid-template-columns: 1fr 1fr 1fr; }
+
+  .hero-a .hero__inner {
+    display: grid; grid-template-columns: 1.05fr .95fr;
+    gap: 36px; align-items: center;
+  }
+  .hero-a .hero__visual { margin-top: 0; }
+
+  .product__top { grid-template-columns: 1fr 1fr; align-items: start; }
+  .variants { grid-template-columns: 1fr 1fr; }
+  .related-grid { grid-template-columns: 1fr 1fr; }
+
+  .site-footer__grid { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+@media (min-width: 1000px) {
+  .wrap { padding: 0 24px; }
+  .section { padding: 56px 0; }
+
+  /* navigation horizontale : on masque le bouton burger */
+  .nav-burger { display: none; }
+  .nav {
+    display: flex !important;
+    width: auto;
+    flex-basis: auto;
+    align-items: center;
+  }
+  .nav ul { flex-direction: row; margin: 0; gap: 4px; }
+  .nav a { border-bottom: 0; padding: 0 12px; }
+
+  .hero-a { padding: 56px 0; }
+  .site-footer__grid { grid-template-columns: 2.2fr 1fr 1fr 1.2fr; }
+}
